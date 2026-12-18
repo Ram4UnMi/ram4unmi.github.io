@@ -1,155 +1,286 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Desa Portofolio — Rama Hadi Nugraha</title>
-<meta name="description" content="Portofolio interaktif bergaya Stardew Valley: jelajahi desa pixel, ajak bicara warga, main mancing & tower defense.">
-<link rel="stylesheet" href="css/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%2338a13d'/><rect x='3' y='3' width='10' height='7' fill='%23f2c188'/><rect x='3' y='10' width='10' height='3' fill='%232e6fd8'/></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rama Hadi Nugraha — UI/UX &amp; Mobile Developer, Visual Designer, Applied AI Research</title>
+<meta name="description" content="Portfolio of Rama Hadi Nugraha: UI/UX & Mobile Developer, Visual Designer, Applied AI Research. Informatics Engineering, UNIKOM, GPA 3.80. Projects, skills, experience — plus an interactive portfolio village game and 3D design room.">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230e3b2e'/><rect x='3' y='7' width='10' height='6' fill='%23fff8e7'/><path d='M2 8 L8 2 L14 8 Z' fill='%23e4572e'/></svg>">
 <script src="js/storage.js"></script>
-<script src="js/data.js"></script>
 </head>
-<body class="game-full">
+<body class="landing">
 
-<!-- ====== KANVAS GAME FULLSCREEN ====== -->
-<div id="scene"></div>
-
-<!-- ====== NAVBAR / HUD ====== -->
-<header id="navbar">
-  <div class="nav-top">
-    <div class="nav-brand" id="nav-brand">🏡 PORTFOLIO VILLAGE</div>
-    <div class="nav-chips">
-      <span class="chip" title="Koin desa — dapatkan dari mengobrol dengan warga & bermain mini game">🪙 <b id="chip-coins">0</b></span>
-      <span class="chip" title="Warga yang sudah diajak bicara">🗺️ <b id="chip-talk">0/8</b></span>
-      <span class="chip" title="Ikan tertangkap">🐟 <b id="chip-fish">0</b></span>
-      <span class="chip" title="Rekor tower defense">🏰 <b id="chip-td">Wave 0</b></span>
-    </div>
-    <div class="nav-utils">
-      <button class="nav-btn util" id="btn-tutorial" title="Tutorial">❓</button>
-      <button class="nav-btn util" id="btn-lang" title="Language / Bahasa">🌐 EN</button>
-      <button class="nav-btn util" id="btn-music" title="Musik latar on/off">🎵</button>
-      <button class="nav-btn util" id="btn-sound" title="Suara on/off">🔊</button>
-    </div>
+<header class="topnav">
+  <div class="wrap topnav-in">
+    <a class="brand" href="index.html">
+      <span class="mark">🏡</span>
+      <span>Rama Hadi Nugraha<small>RMHD.TECH · PORTFOLIO</small></span>
+    </a>
+    <nav class="nav-links2">
+      <a href="#projects" data-i18n="navProjects">Projects</a>
+      <a href="#skills" data-i18n="navSkills">Skills</a>
+      <a href="#experience" class="hide-sm" data-i18n="navExp">Experience</a>
+      <a href="#contact" class="hide-sm" data-i18n="navContact">Contact</a>
+      <a class="play" href="game.html" data-i18n="navGame">🎮 Play the Village</a>
+      <a href="design.html" data-i18n="navDesign">🎨 Design 3D</a>
+      <button class="util" id="btn-theme" type="button" title="Dark / light mode">🌙</button>
+      <button class="util" id="btn-lang2" type="button" title="Language / Bahasa">🌐 EN</button>
+    </nav>
   </div>
-  <nav class="nav-links">
-    <button class="nav-btn" data-section="proyek">🚀 Proyek</button>
-    <button class="nav-btn" data-section="tentang">👋 Tentang</button>
-    <button class="nav-btn" data-section="keahlian">🛠️ Keahlian</button>
-    <button class="nav-btn" data-section="pengalaman">💼 Pengalaman</button>
-    <button class="nav-btn" data-section="kontak">✉️ Kontak</button>
-    <button class="nav-btn" id="btn-shop">🛒 Shop</button>
-    <a class="nav-btn link" href="design.html" id="nav-design">🎨 Design</a>
-    <a class="nav-btn link" href="fishing.html" id="nav-fish">🎣 Fishing</a>
-    <a class="nav-btn link" href="td.html" id="nav-td">🏰 Defense</a>
-    <a class="nav-btn link" href="portofolio.html" id="nav-teks">📄 Portfolio</a>
-  </nav>
+  <div class="pixel-strip"></div>
 </header>
 
-<!-- ====== PETUNJUK INTERAKSI ====== -->
-<div id="prompt" class="hidden">Tekan <b>E</b> untuk berinteraksi</div>
+<main class="wrap">
 
-<!-- ====== KOTAK DIALOG ====== -->
-<div id="dialog" class="hidden">
-  <div id="dialog-avatar">🙂</div>
-  <div id="dialog-main">
-    <div id="dialog-name">???</div>
-    <div id="dialog-text"></div>
-    <div id="dialog-next">▼ Tekan E / Spasi / Tap untuk lanjut</div>
-  </div>
-</div>
+  <!-- ===== HERO RINGKAS ===== -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div class="hero-card reveal in">
+        <span class="badge-open"><span class="dot"></span><span data-i18n="openBadge">Open to work — UI/UX · Flutter · Visual Design · IT · Data</span></span>
+        <h1>Rama Hadi <span class="hl">Nugraha</span></h1>
+        <div class="role">UI/UX &amp; Mobile Developer · Visual Designer · Applied AI Research</div>
+        <p class="lede" data-i18n="lede">Informatics Engineering graduate of Universitas Komputer Indonesia (2022–2026), GPA 3.80. I build end-to-end Flutter apps, design user experiences and visual content, and research computer vision — including a research internship at JAIST, Japan.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#projects">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <span data-i18n="ctaProjects">See Projects</span>
+          </a>
+          <a class="btn" href="mailto:nramahadi1@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span data-i18n="ctaEmail">Email Me</span>
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/rama-hadi-nugraha" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn" href="https://github.com/Ram4UnMi" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.6-4.6 4.8.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>3.80</b><span data-i18n="st1">GPA — Informatics, UNIKOM</span></div>
+          <div class="stat"><b>2× BNSP</b><span data-i18n="st2">Data Analyst &amp; Graphic Design</span></div>
+          <div class="stat"><b>200+</b><span data-i18n="st3">Users tested the ticket app</span></div>
+          <div class="stat"><b>+40%</b><span data-i18n="st4">Faster QR ticket validation</span></div>
+        </div>
+      </div>
 
-<!-- ====== KONTROL SENTUH ====== -->
-<div id="touch-controls">
-  <div class="dpad">
-    <button class="tbtn" id="t-up">▲</button>
-    <button class="tbtn" id="t-left">◀</button>
-    <button class="tbtn" id="t-down">▼</button>
-    <button class="tbtn" id="t-right">▶</button>
-  </div>
-  <button class="tbtn action" id="t-action">TALK</button>
-</div>
-
-<!-- ====== MODAL INFO SECTION ====== -->
-<div id="info-modal" class="overlay hidden">
-  <div class="modal-card">
-    <button class="modal-x" data-close-info>✖</button>
-    <h2 id="info-title">Judul</h2>
-    <div id="info-body"></div>
-    <div class="modal-actions">
-      <button id="info-visit" class="px-btn primary">📍 Visit in the Village</button>
-      <button class="px-btn" data-close-info id="info-close-btn">Close</button>
-    </div>
-  </div>
-</div>
-
-<!-- ====== MODAL TUTORIAL (popup pertama) ====== -->
-<div id="tutorial-modal" class="overlay hidden">
-  <div class="modal-card">
-    <button class="modal-x" data-close-tutorial>✖</button>
-    <div class="lang-row">
-      <span>🌐 Language / Bahasa:</span>
-      <button class="px-btn lang-opt" id="tut-lang-en">English</button>
-      <button class="px-btn lang-opt" id="tut-lang-id">Indonesia</button>
-    </div>
-    <h2 id="tut-title">🎮 Welcome to Portfolio Village!</h2>
-    <div class="tutorial-body" id="tut-body"></div>
-    <div class="choice-row">
-      <span id="choice-label">Choose your portfolio:</span>
-      <div class="choice-btns">
-        <button class="px-btn choice" data-close-tutorial id="choice-dev">🎮 Dev Portfolio — Play the Village</button>
-        <a class="px-btn choice design" href="design.html" id="choice-design">🎨 Graphic Design — 3D Room</a>
+      <div class="village-card reveal in">
+        <div class="village-scene" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="cloud c1"></div><div class="cloud c2"></div>
+          <div class="tree t2"></div>
+          <div class="house h1"><div class="roof"></div><div class="walls"><div class="door"></div></div></div>
+          <div class="tree t1"></div>
+          <div class="house h2"><div class="roof"></div><div class="walls"><div class="door"></div></div></div>
+          <div class="tree t3"></div>
+          <div class="village-ground"></div>
+        </div>
+        <div class="village-foot">
+          <b data-i18n="vilTitle">🏡 Portfolio Village — the playable version</b>
+          <p data-i18n="vilDesc">This portfolio is also a pixel village game and a 3D design room. In a hurry? Everything is on this page — play when you have a minute.</p>
+          <div class="row">
+            <a class="btn accent" href="game.html" data-i18n="vilGame">🎮 Play the Game</a>
+            <a class="btn" href="design.html" data-i18n="vilDesign">🎨 3D Design Room</a>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="modal-actions">
-      <button class="px-btn primary big" data-close-tutorial id="tut-start">START PLAYING ▶</button>
-    </div>
   </div>
-</div>
 
-<!-- ====== MODAL TOKO DEKORASI ====== -->
-<div id="shop-modal" class="overlay hidden">
-  <div class="modal-card shop-card">
-    <button class="modal-x" data-close-shop>✖</button>
-    <h2 id="shop-title">🛒 Village Decoration Shop</h2>
-    <p class="shop-sub"><span id="shop-sub-text"></span> <span class="shop-coins">🪙 <b id="shop-coins">0</b></span></p>
-    <div id="shop-items"></div>
-    <p class="shop-note" id="shop-note"></p>
-    <div class="modal-actions">
-      <button class="px-btn" data-close-shop id="shop-close-btn">Close</button>
-      <a class="px-btn primary" href="fishing.html" id="shop-fish-link" style="text-decoration:none;color:inherit">🎣 Earn Coins: Fishing</a>
+  <!-- ===== PROYEK ===== -->
+  <section class="block" id="projects">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="kProjects">Selected Work</span>
+      <h2 data-i18n="hProjects">🚀 Projects</h2>
+      <p data-i18n="pProjects">Real projects from internships, research, and personal builds — results first.</p>
     </div>
-  </div>
-</div>
+    <div class="proj-grid">
+      <article class="proj reveal" style="--bar:#1f7a4d">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <h3 data-i18n="p1t">Tourism Ticket App — Disparbud Majalengka</h3>
+        <p data-i18n="p1d">End-to-end UI/UX and Flutter development (web &amp; Android) for a tourism ticket booking app during my internship at the Majalengka Tourism and Culture Office. Also designed the logo &amp; branding.</p>
+        <span class="metric" data-i18n="p1m">200+ test users · QR validation +40%</span>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">UI/UX</span><span class="tag">Figma</span><span class="tag">QR Scan</span></div>
+      </article>
 
-<!-- ====== TOAST (notifikasi koin dll) ====== -->
-<div id="toast" class="hidden"></div>
+      <article class="proj reveal" style="--bar:#7a4fa3">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v3l2 2"/></svg></div>
+        <h3 data-i18n="p2t">Japanese Waste Detection — JAIST Research</h3>
+        <p data-i18n="p2d">Waste object detection with YOLOv8 and a FastAPI backend (REST API, SQLite/SQLAlchemy). At JAIST, Japan: 8 detection-configuration experiments, PCA/UMAP/Isolation Forest pipeline, LMM/GEE analysis and Association Rule Mining.</p>
+        <span class="metric" data-i18n="p2m">1,150 predictions analyzed · 8 configs</span>
+        <div class="tags"><span class="tag">YOLOv8</span><span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">Computer Vision</span></div>
+      </article>
 
-<!-- ====== LOADING / FALLBACK ====== -->
-<div id="loading">
-  <div class="loading-box">
-    <div class="loading-title" id="loading-title">🏡 Loading Portfolio Village...</div>
-    <div class="loading-sub" id="loading-sub">Building a pixel village for you. One moment!</div>
-    <div id="loading-error" class="hidden">
-      <p>⚠️ Game gagal dimuat di browser ini. Coba browser modern (Chrome/Edge/Firefox versi terbaru), atau buka versi lainnya:</p>
-      <p>
-        <a class="px-btn link" href="portofolio.html">📄 Buka Portofolio Teks</a>
-        <a class="px-btn link" href="fishing.html">🎣 Mancing</a>
-        <a class="px-btn link" href="td.html">🏰 Tower Defense</a>
-      </p>
+      <article class="proj reveal" style="--bar:#e4572e">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+        <h3>Blockchain B2B Product Reservation DApp</h3>
+        <p data-i18n="p3d">Decentralized B2B product reservation app: Solidity smart contracts on Ethereum Sepolia with a React + MetaMask frontend — transparent, permanently recorded orders.</p>
+        <span class="metric" data-i18n="p3m">Smart contract · Ethereum Sepolia</span>
+        <div class="tags"><span class="tag">Solidity</span><span class="tag">React</span><span class="tag">MetaMask</span><span class="tag">Web3</span></div>
+      </article>
+
+      <article class="proj reveal" style="--bar:#d6336c">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3 data-i18n="p4t">Content Design — Laznas PYI</h3>
+        <p data-i18n="p4d">Visual Designer creating content for 8 Instagram accounts at once, guided by insight composition (65/22/12).</p>
+        <span class="metric" data-i18n="p4m">8 accounts · avg. +20 followers/account/month</span>
+        <div class="tags"><span class="tag">Photoshop</span><span class="tag">Illustrator</span><span class="tag" data-i18n="tagVisual">Visual Design</span></div>
+      </article>
+
+      <article class="proj reveal" style="--bar:#38a13d">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+        <h3 data-i18n="p5t">TaniXplore — Agriculture Platform</h3>
+        <p data-i18n="p5d">Agriculture exploration platform integrated with the Maps API, making it easy to find farmland and produce (2024).</p>
+        <span class="metric">Maps API · 2024</span>
+        <div class="tags"><span class="tag">Maps API</span><span class="tag">Web</span></div>
+      </article>
+
+      <article class="proj reveal" style="--bar:#2e6fd8">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.5 1 1.3 1 2.5h6c0-1.2.4-2 1-2.5A6 6 0 0 0 12 3Z"/></svg></div>
+        <h3 data-i18n="p6t">IoT Smart Door &amp; Anime Face Recognition</h3>
+        <p data-i18n="p6d">IoT-based Smart Door Notification (2025) and an Anime Face Recognition project (2025) — hands-on experiments with sensors and computer vision.</p>
+        <span class="metric">IoT · Computer Vision · 2025</span>
+        <div class="tags"><span class="tag">IoT</span><span class="tag">Computer Vision</span></div>
+      </article>
     </div>
-  </div>
-</div>
+  </section>
 
-<script>
-  // Tampilkan fallback bila game tidak berhasil jalan dalam 8 detik
-  setTimeout(function () {
-    if (!window.__desaReady) {
-      var err = document.getElementById('loading-error');
-      if (err) err.classList.remove('hidden');
-    }
-  }, 8000);
-</script>
-<script src="js/game2d.js"></script>
+  <!-- ===== KEAHLIAN ===== -->
+  <section class="block" id="skills">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="kSkills">Toolbox</span>
+      <h2 data-i18n="hSkills">🛠️ Skills</h2>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card reveal" style="--bar:#1f7a4d">
+        <h3><span class="dot2"></span><span data-i18n="sk1">Programming &amp; Frameworks</span></h3>
+        <div class="chips2">
+          <span class="chip2">Flutter / Dart</span><span class="chip2">Python / FastAPI</span><span class="chip2">PHP</span><span class="chip2">JavaScript</span><span class="chip2">HTML / CSS</span><span class="chip2">C# / Unity</span><span class="chip2">Solidity / Web3</span><span class="chip2">React</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" style="--bar:#7a4fa3">
+        <h3><span class="dot2"></span>Data &amp; AI</h3>
+        <div class="chips2">
+          <span class="chip2">YOLOv8</span><span class="chip2">SQLite / SQLAlchemy</span><span class="chip2">Hadoop</span><span class="chip2">PCA / UMAP</span><span class="chip2">Isolation Forest</span><span class="chip2">LMM / GEE</span><span class="chip2">Association Rule Mining</span><span class="chip2">Vuforia AR</span><span class="chip2">Excel</span>
+        </div>
+      </div>
+      <div class="skill-card reveal" style="--bar:#e4572e">
+        <h3><span class="dot2"></span><span data-i18n="sk3">Design</span></h3>
+        <div class="chips2">
+          <span class="chip2">Figma</span><span class="chip2">Photoshop</span><span class="chip2">Illustrator</span><span class="chip2">Premiere Pro</span><span class="chip2">After Effects</span><span class="chip2">Lightroom</span><span class="chip2">UI/UX</span><span class="chip2">Branding</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PENGALAMAN ===== -->
+  <section class="block" id="experience">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="kExp">Journey</span>
+      <h2 data-i18n="hExp">💼 Experience</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <span class="when">Jul – Sep 2026 · Japan</span>
+        <h3 data-i18n="e1t">Research Intern — JAIST</h3>
+        <p data-i18n="e1d">Computer Vision &amp; Reliability Analysis: 8 object-detection configurations, PCA/UMAP/Isolation Forest pipeline, LMM/GEE modeling and Association Rule Mining over 1,150 predictions.</p>
+      </div>
+      <div class="tl-item reveal">
+        <span class="when">Feb – Mar 2026</span>
+        <h3 data-i18n="e2t">Visual Designer — Laznas PYI</h3>
+        <p data-i18n="e2d">Content design for 8 Instagram accounts, averaging +20 followers per account per month.</p>
+      </div>
+      <div class="tl-item reveal">
+        <span class="when">Aug – Oct 2025</span>
+        <h3 data-i18n="e3t">UI/UX &amp; Flutter Developer Intern — Majalengka Tourism and Culture Office</h3>
+        <p data-i18n="e3d">Designed and built the tourism ticket app (web &amp; Android), tested by 200+ users; QR scan sped up validation by 40%; created the logo &amp; branding.</p>
+      </div>
+      <div class="tl-item reveal">
+        <span class="when">Dec 2023 – Dec 2024</span>
+        <h3 data-i18n="e4t">Media Division — Glosarium Photography Club, UNIKOM</h3>
+        <p data-i18n="e4d">Visual content and campus event documentation; content engagement up 25%.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PENDIDIKAN & SERTIFIKASI ===== -->
+  <section class="block" id="education">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="kEdu">Credentials</span>
+      <h2 data-i18n="hEdu">🎓 Education &amp; Certifications</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="big" data-i18n="ed1t">Bachelor's in Informatics Engineering</div>
+        <p data-i18n="ed1d">Universitas Komputer Indonesia (UNIKOM), 2022–2026.</p>
+        <span class="gpa">GPA 3.80 / 4.00</span>
+      </div>
+      <div style="display:grid;gap:16px">
+        <div class="cert-card reveal">
+          <div class="seal">📊</div>
+          <div><h3>BNSP Data Analyst</h3><p>LSP Informatika</p></div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="seal">🎨</div>
+          <div><h3 data-i18n="ed3t">BNSP Junior Graphic Design</h3><p>LKP DITEKINDO &amp; DISPORA Jawa Barat</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== JELAJAHI ===== -->
+  <section class="block" id="explore">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="kExplore">Bonus</span>
+      <h2 data-i18n="hExplore">🗺️ Explore the Interactive Versions</h2>
+      <p data-i18n="pExplore">Same portfolio, three ways to experience it — built by hand, works offline.</p>
+    </div>
+    <div class="explore-grid">
+      <a class="explore game reveal" href="game.html">
+        <span class="emo">🎮</span><b data-i18n="x1t">Portfolio Village Game</b>
+        <span data-i18n="x1d">Walk the pixel village, talk to 8 villagers, earn coins.</span>
+      </a>
+      <a class="explore design reveal" href="design.html">
+        <span class="emo">🎨</span><b data-i18n="x2t">3D Design Room</b>
+        <span data-i18n="x2d">Logofolio &amp; design works in a walkable 3D room.</span>
+      </a>
+      <a class="explore fish reveal" href="fishing.html">
+        <span class="emo">🎣</span><b data-i18n="x3t">Fishing Pond</b>
+        <span data-i18n="x3d">Mini game — catch the rare Golden Koi.</span>
+      </a>
+      <a class="explore td reveal" href="td.html">
+        <span class="emo">🏰</span><b data-i18n="x4t">Tower Defense</b>
+        <span data-i18n="x4d">Mini game — defend the village from slimes.</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== KONTAK ===== -->
+  <section class="block" id="contact">
+    <div class="contact-card reveal">
+      <h2 data-i18n="hContact">✉️ Let's Talk</h2>
+      <p data-i18n="pContact">Open to opportunities in UI/UX, Mobile Development (Flutter), Visual Design, IT, and Data. The fastest way to reach me is email or LinkedIn.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="mailto:nramahadi1@gmail.com">✉️ nramahadi1@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/rama-hadi-nugraha" target="_blank" rel="noopener">💼 LinkedIn</a>
+        <a class="btn" href="https://github.com/Ram4UnMi" target="_blank" rel="noopener">🐙 GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="land-foot">
+  <div class="pixel-strip"></div>
+  <div class="wrap">
+    <span data-i18n="footer">© 2026 Rama Hadi Nugraha — rmhd.tech · Built by hand, works offline.</span>
+    <span><a href="game.html" data-i18n="fGame">🎮 Village Game</a> · <a href="design.html" data-i18n="fDesign">🎨 Design 3D</a> · <a href="#projects" data-i18n="fTop">⬆ Projects</a></span>
+  </div>
+</footer>
+
+<script src="js/landing.js"></script>
 </body>
 </html>

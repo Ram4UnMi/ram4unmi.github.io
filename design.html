@@ -6,6 +6,7 @@
 <title>Design Room — Graphic Design Portfolio | Rama Hadi Nugraha</title>
 <meta name="description" content="3D gaming-room gallery of Rama Hadi Nugraha's graphic design works: logofolio, branding, and portfolio slides.">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23141824'/><rect x='3' y='3' width='10' height='10' fill='%23ff6b35'/></svg>">
 <style>
   body.design-page { background: #0b0e1a; color: #eef1ff; min-height: 100vh; display: flex; flex-direction: column; }
@@ -95,11 +96,12 @@
 <body class="design-page">
 
 <header class="design-topbar">
-  <a class="px-btn" href="index.html" data-i18n="backVillage">⬅ 🎮 Dev Portfolio — Village</a>
+  <a class="px-btn home-link" href="index.html" data-i18n="backHome">⬅ 📄 Portfolio</a>
+  <a class="px-btn" href="game.html" data-i18n="backVillage">🎮 Village Game</a>
   <div class="logo">🎨 DESIGN <span>ROOM</span></div>
   <div class="spacer"></div>
   <button class="px-btn" id="view-toggle" type="button">🖼️ Grid View</button>
-  <a class="px-btn" href="portofolio.html" data-i18n="textPf">📄 Text Portfolio</a>
+  
   <button class="px-btn" id="pf-lang" type="button">🌐 EN</button>
 </header>
 
@@ -140,9 +142,9 @@
 <script>
   window.PAGE_DYNAMIC_LANG = true;
   window.PAGE_I18N = {
-    backVillage: { en: '⬅ 🎮 Dev Portfolio — Village', id: '⬅ 🎮 Portofolio Dev — Desa' },
-    textPf: { en: '📄 Text Portfolio', id: '📄 Portofolio Teks' },
-    loading: { en: 'Preparing your design room…', id: 'Menyiapkan ruangan desainmu…' },
+    backHome: { en: '⬅ 📄 Portfolio', id: '⬅ 📄 Portofolio' },
+    backVillage: { en: '🎮 Village Game', id: '🎮 Game Desa' },
+        loading: { en: 'Preparing your design room…', id: 'Menyiapkan ruangan desainmu…' },
     hint: { en: '🖱️ Drag to look around · WASD / 🕹️ joystick to walk · Click a frame to view the work', id: '🖱️ Seret untuk melihat sekeliling · WASD / 🕹️ joystick untuk berjalan · Klik bingkai untuk melihat karya' },
     footer: { en: '© 2026 Rama Hadi Nugraha — Graphic Design Portfolio. Works extracted from the original design portfolio PDF.', id: '© 2026 Rama Hadi Nugraha — Portofolio Desain Grafis. Karya diekstrak dari PDF portofolio desain asli.' },
   };

@@ -215,7 +215,7 @@
         '<li><b>Fishing:</b> talk to Grandpa Tirta at the pond (southwest) or tap 🎣 Fishing in the navbar.</li>' +
         '<li><b>Tower Defense:</b> talk to Sergeant Garda at the arena (northeast) or tap 🏰 Defense.</li>' +
         '<li>Your caught fish and best wave are saved automatically — and they earn you village coins!</li></ul>' +
-        '<p class="tutorial-note">In a hurry? Open the <a href="portofolio.html">📄 text portfolio</a> to read everything without playing. This game is 100% offline — no internet needed at all.</p>',
+        '<p class="tutorial-note">In a hurry? Open the <a href="index.html">📄 text portfolio</a> to read everything without playing. This game is 100% offline — no internet needed at all.</p>',
     },
     id: {
       title: '🎮 Selamat Datang di Desa Portofolio!',
@@ -230,7 +230,7 @@
         '<li><b>Mancing:</b> bicara dengan Kakek Tirta di kolam (barat daya) atau klik 🎣 Mancing di navbar.</li>' +
         '<li><b>Tower Defense:</b> bicara dengan Sersan Garda di arena (timur laut) atau klik 🏰 Defense.</li>' +
         '<li>Ikan yang tertangkap dan rekor wave-mu tersimpan otomatis, dan menambah koin desa!</li></ul>' +
-        '<p class="tutorial-note">Buru-buru? Buka <a href="portofolio.html">📄 Portofolio versi teks</a> untuk membaca semuanya tanpa bermain. Game ini 100% offline — tidak butuh internet sama sekali.</p>',
+        '<p class="tutorial-note">Buru-buru? Buka <a href="index.html">📄 Portofolio versi teks</a> untuk membaca semuanya tanpa bermain. Game ini 100% offline — tidak butuh internet sama sekali.</p>',
     },
   };
   const NAV_TEXT = {
@@ -265,6 +265,7 @@
     set('choice-label', en ? 'Choose your portfolio:' : 'Pilih portofoliomu:');
     set('choice-dev', en ? '🎮 Dev Portfolio — Play the Village' : '🎮 Portofolio Dev — Main di Desa');
     set('choice-design', en ? '🎨 Graphic Design — 3D Room' : '🎨 Desain Grafis — Ruangan 3D');
+    set('choice-text', en ? '📄 Text Portfolio — Projects & Skills' : '📄 Portofolio Teks — Proyek & Keahlian');
     set('nav-fish', en ? '🎣 Fishing' : '🎣 Mancing');
     set('nav-td', '🏰 Defense');
     set('nav-teks', en ? '📄 Portfolio' : '📄 Portofolio');

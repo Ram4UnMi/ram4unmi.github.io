@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Portfolio Village Game — Rama Hadi Nugraha</title>
+<meta name="description" content="Portofolio interaktif bergaya Stardew Valley: jelajahi desa pixel, ajak bicara warga, main mancing & tower defense.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%2338a13d'/><rect x='3' y='3' width='10' height='7' fill='%23f2c188'/><rect x='3' y='10' width='10' height='3' fill='%232e6fd8'/></svg>">
+<script src="js/storage.js"></script>
+<script src="js/data.js"></script>
+</head>
+<body class="game-full">
+
+<!-- ====== KANVAS GAME FULLSCREEN ====== -->
+<div id="scene"></div>
+
+<!-- ====== NAVBAR / HUD ====== -->
+<header id="navbar">
+  <div class="nav-top">
+    <div class="nav-brand" id="nav-brand">🏡 PORTFOLIO VILLAGE</div>
+    <div class="nav-chips">
+      <span class="chip" title="Koin desa — dapatkan dari mengobrol dengan warga & bermain mini game">🪙 <b id="chip-coins">0</b></span>
+      <span class="chip" title="Warga yang sudah diajak bicara">🗺️ <b id="chip-talk">0/8</b></span>
+      <span class="chip" title="Ikan tertangkap">🐟 <b id="chip-fish">0</b></span>
+      <span class="chip" title="Rekor tower defense">🏰 <b id="chip-td">Wave 0</b></span>
+    </div>
+    <div class="nav-utils">
+      <button class="nav-btn util" id="btn-tutorial" title="Tutorial">❓</button>
+      <button class="nav-btn util" id="btn-lang" title="Language / Bahasa">🌐 EN</button>
+      <button class="nav-btn util" id="btn-music" title="Musik latar on/off">🎵</button>
+      <button class="nav-btn util" id="btn-sound" title="Suara on/off">🔊</button>
+    </div>
+  </div>
+  <nav class="nav-links">
+    <button class="nav-btn" data-section="proyek">🚀 Proyek</button>
+    <button class="nav-btn" data-section="tentang">👋 Tentang</button>
+    <button class="nav-btn" data-section="keahlian">🛠️ Keahlian</button>
+    <button class="nav-btn" data-section="pengalaman">💼 Pengalaman</button>
+    <button class="nav-btn" data-section="kontak">✉️ Kontak</button>
+    <button class="nav-btn" id="btn-shop">🛒 Shop</button>
+    <a class="nav-btn link" href="design.html" id="nav-design">🎨 Design</a>
+    <a class="nav-btn link" href="fishing.html" id="nav-fish">🎣 Fishing</a>
+    <a class="nav-btn link" href="td.html" id="nav-td">🏰 Defense</a>
+    <a class="nav-btn link home-link" href="index.html" id="nav-teks">📄 Portfolio</a>
+  </nav>
+</header>
+
+<!-- ====== PETUNJUK INTERAKSI ====== -->
+<div id="prompt" class="hidden">Tekan <b>E</b> untuk berinteraksi</div>
+
+<!-- ====== KOTAK DIALOG ====== -->
+<div id="dialog" class="hidden">
+  <div id="dialog-avatar">🙂</div>
+  <div id="dialog-main">
+    <div id="dialog-name">???</div>
+    <div id="dialog-text"></div>
+    <div id="dialog-next">▼ Tekan E / Spasi / Tap untuk lanjut</div>
+  </div>
+</div>
+
+<!-- ====== KONTROL SENTUH ====== -->
+<div id="touch-controls">
+  <div class="dpad">
+    <button class="tbtn" id="t-up">▲</button>
+    <button class="tbtn" id="t-left">◀</button>
+    <button class="tbtn" id="t-down">▼</button>
+    <button class="tbtn" id="t-right">▶</button>
+  </div>
+  <button class="tbtn action" id="t-action">TALK</button>
+</div>
+
+<!-- ====== MODAL INFO SECTION ====== -->
+<div id="info-modal" class="overlay hidden">
+  <div class="modal-card">
+    <button class="modal-x" data-close-info>✖</button>
+    <h2 id="info-title">Judul</h2>
+    <div id="info-body"></div>
+    <div class="modal-actions">
+      <button id="info-visit" class="px-btn primary">📍 Visit in the Village</button>
+      <button class="px-btn" data-close-info id="info-close-btn">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== MODAL TUTORIAL (popup pertama) ====== -->
+<div id="tutorial-modal" class="overlay hidden">
+  <div class="modal-card">
+    <button class="modal-x" data-close-tutorial>✖</button>
+    <div class="lang-row">
+      <span>🌐 Language / Bahasa:</span>
+      <button class="px-btn lang-opt" id="tut-lang-en">English</button>
+      <button class="px-btn lang-opt" id="tut-lang-id">Indonesia</button>
+    </div>
+    <h2 id="tut-title">🎮 Welcome to Portfolio Village!</h2>
+    <div class="tutorial-body" id="tut-body"></div>
+    <div class="choice-row">
+      <span id="choice-label">Choose your portfolio:</span>
+      <div class="choice-btns">
+        <button class="px-btn choice" data-close-tutorial id="choice-dev">🎮 Dev Portfolio — Play the Village</button>
+        <a class="px-btn choice design" href="design.html" id="choice-design">🎨 Graphic Design — 3D Room</a>
+        <a class="px-btn choice" href="index.html" id="choice-text">📄 Text Portfolio — Projects &amp; Skills</a>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="px-btn primary big" data-close-tutorial id="tut-start">START PLAYING ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== MODAL TOKO DEKORASI ====== -->
+<div id="shop-modal" class="overlay hidden">
+  <div class="modal-card shop-card">
+    <button class="modal-x" data-close-shop>✖</button>
+    <h2 id="shop-title">🛒 Village Decoration Shop</h2>
+    <p class="shop-sub"><span id="shop-sub-text"></span> <span class="shop-coins">🪙 <b id="shop-coins">0</b></span></p>
+    <div id="shop-items"></div>
+    <p class="shop-note" id="shop-note"></p>
+    <div class="modal-actions">
+      <button class="px-btn" data-close-shop id="shop-close-btn">Close</button>
+      <a class="px-btn primary" href="fishing.html" id="shop-fish-link" style="text-decoration:none;color:inherit">🎣 Earn Coins: Fishing</a>
+    </div>
+  </div>
+</div>
+
+<!-- ====== TOAST (notifikasi koin dll) ====== -->
+<div id="toast" class="hidden"></div>
+
+<!-- ====== LOADING / FALLBACK ====== -->
+<div id="loading">
+  <div class="loading-box">
+    <div class="loading-title" id="loading-title">🏡 Loading Portfolio Village...</div>
+    <div class="loading-sub" id="loading-sub">Building a pixel village for you. One moment!</div>
+    <div id="loading-error" class="hidden">
+      <p>⚠️ Game gagal dimuat di browser ini. Coba browser modern (Chrome/Edge/Firefox versi terbaru), atau buka versi lainnya:</p>
+      <p>
+        <a class="px-btn link" href="index.html">📄 Buka Portofolio Teks</a>
+        <a class="px-btn link" href="fishing.html">🎣 Mancing</a>
+        <a class="px-btn link" href="td.html">🏰 Tower Defense</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Tampilkan fallback bila game tidak berhasil jalan dalam 8 detik
+  setTimeout(function () {
+    if (!window.__desaReady) {
+      var err = document.getElementById('loading-error');
+      if (err) err.classList.remove('hidden');
+    }
+  }, 8000);
+</script>
+<script src="js/game2d.js"></script>
+</body>
+</html>

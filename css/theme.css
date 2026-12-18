@@ -1,0 +1,104 @@
+/* ============================================================
+   TEMA BERSAMA v9 — "Village Modern"
+   Satu palet untuk landing teks, game desa, Design Room 3D,
+   dan mini game: hijau pinus desa + kertas krem + oranye aksen
+   + emas koin + biru langit. Dimuat SETELAH style.css.
+   ============================================================ */
+:root {
+  --pine: #0e3b2e;
+  --pine-2: #14532d;
+  --leaf: #1f7a4d;
+  --moss: #38a13d;
+  --paper: #fff8e7;
+  --cream: #fdf6e0;
+  --accent: #e4572e;
+  --accent-2: #ff6b35;
+  --gold: #f2b705;
+  --sky: #2e6fd8;
+  --ink: #1c2420;
+  --ink-soft: #46524b;
+  --line: #e3d9bd;
+  --card: #ffffff;
+  --shadow: 0 10px 30px rgba(14, 59, 46, .14);
+  --radius: 16px;
+}
+
+/* strip pixel kecil sebagai aksen desa */
+.pixel-strip {
+  height: 10px;
+  background:
+    linear-gradient(90deg, var(--moss) 0 25%, var(--leaf) 25% 50%, var(--gold) 50% 75%, var(--accent) 75% 100%);
+  background-size: 64px 10px;
+  image-rendering: pixelated;
+}
+
+/* ===== Game desa: navbar & HUD selaras tema ===== */
+#navbar {
+  background: linear-gradient(90deg, rgba(14,59,46,.92), rgba(20,83,45,.88) 55%, rgba(14,59,46,.92));
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 6px 24px rgba(0,0,0,.35);
+}
+.nav-brand { color: #fff8e7; }
+.nav-brand::after { content: " · rmhd.tech"; color: var(--gold); font-size: .72em; letter-spacing: .5px; }
+.chip { background: var(--cream); border-color: var(--pine); box-shadow: 0 2px 0 var(--pine); }
+.nav-btn {
+  background: rgba(255,248,231,.10);
+  border: 1.5px solid rgba(255,248,231,.38);
+  transition: background .15s ease, transform .15s ease, border-color .15s ease;
+}
+.nav-btn:hover { background: rgba(242,183,5,.28); border-color: var(--gold); transform: translateY(-1px); }
+.nav-btn.home-link { background: var(--accent); border-color: #7a2d10; color: #fff; font-weight: 900; }
+.nav-btn.home-link:hover { background: var(--accent-2); }
+#prompt { background: rgba(14,59,46,.88); border-color: var(--gold); }
+#toast { background: var(--pine); border-color: var(--gold); color: var(--gold); }
+.modal-card { border-color: var(--pine); box-shadow: 0 8px 0 var(--pine); background: var(--cream); }
+.modal-x { background: var(--accent); }
+.px-btn { border-color: var(--pine); box-shadow: 0 3px 0 var(--pine); transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
+.px-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--pine); }
+.px-btn.primary { background: var(--leaf); }
+.tbtn { border-color: var(--pine); box-shadow: 0 3px 0 var(--pine); background: rgba(255,248,231,.94); }
+.tbtn.action { background: var(--gold); }
+#dialog { border-color: var(--pine); box-shadow: 0 5px 0 var(--pine); background: var(--cream); }
+#dialog-name { color: var(--accent); }
+#dialog-avatar { background: #d9ecd9; border-color: var(--pine); }
+#loading { background: linear-gradient(#8fd0f2, #b7e3b0 70%, #8fce7e); }
+.loading-box { border-color: var(--pine); box-shadow: 0 8px 0 var(--pine); background: var(--cream); }
+.choice-btns .px-btn.choice.design { background: var(--accent-2); }
+
+/* ===== Mini game (fishing / td) ===== */
+body { background-color: #173d2a; }
+.topbar .logo { color: #fff8e7; }
+.topbar-sub { color: #ffe9a8; }
+.game-page { border-color: var(--pine); box-shadow: 0 6px 0 var(--pine); background: var(--cream); }
+.canvas-frame { border-color: var(--pine); }
+.wood-panel { background: linear-gradient(#8a5a2b, #6e4620); border-color: #4a2f14; }
+footer { color: #cfe8cf; }
+
+/* ===== Design Room 3D: aksen oranye diganti aksen tema ===== */
+body.design-page { background: #0c1712; }
+.design-topbar {
+  background: linear-gradient(90deg, #0e3b2e, #123f2c 55%, #0e3b2e) !important;
+  border-bottom: 3px solid var(--gold) !important;
+  box-shadow: 0 4px 24px rgba(14,59,46,.55) !important;
+}
+.design-topbar .logo span { color: var(--gold) !important; }
+.design-topbar .px-btn { background: rgba(255,248,231,.12); color: #fff8e7; border-color: rgba(255,248,231,.4); box-shadow: 0 3px 0 rgba(0,0,0,.6); }
+.design-topbar .px-btn.primary { background: var(--accent); color: #fff; }
+.design-topbar .px-btn.home-link { background: var(--accent); color: #fff; border-color: #7a2d10; font-weight: 900; }
+#room-hint { border-color: rgba(242,183,5,.75) !important; background: rgba(12,23,18,.82) !important; }
+#thumbs { background: #0f2018 !important; border-top: 2px solid #1f4633 !important; }
+#thumbs button { border-color: #27573f !important; background: #14301f !important; }
+#thumbs button:hover, #thumbs button:focus { border-color: var(--gold) !important; }
+#grid-view h2 { color: var(--gold) !important; }
+.work-card { background: #122a1d !important; border-color: #27573f !important; }
+.work-card:hover { border-color: var(--gold) !important; }
+.work-card .wc-img { background: #0c1d13 !important; }
+.work-card .wc-body span { color: #b9d2c0 !important; }
+.lb-card img { background: #122a1d !important; border-color: #27573f !important; }
+.lb-card p { color: #b9d2c0 !important; }
+.lb-nav .count { color: var(--gold) !important; }
+.lb-nav .px-btn { background: rgba(255,248,231,.12); color: #fff8e7; }
+.lb-nav .px-btn.primary { background: var(--accent); color: #fff; }
+.design-foot { background: #0c1712 !important; color: #8fb59c !important; }
+#joy { border-color: rgba(242,183,5,.8) !important; box-shadow: 0 0 18px rgba(242,183,5,.35), inset 0 0 22px rgba(0,0,0,.5) !important; }
+#joy-knob { background: radial-gradient(circle at 35% 30%, #ffe9a8, #f2b705 62%, #b57f04) !important; }

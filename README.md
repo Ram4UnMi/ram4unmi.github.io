@@ -1,5 +1,22 @@
 # Desa Portofolio — Portofolio Interaktif Rama Hadi Nugraha
 
+> **v9 (18 Des 2026) — HRD-first.** Halaman utama `index.html` sekarang **portofolio teks profesional**: hero ringkas, **proyek + keahlian langsung terlihat**, pengalaman, sertifikasi BNSP, kontak, mode gelap/terang, bahasa EN/ID. Game desa pindah ke **`game.html`**; `design.html` (3D) dan mini game tetap ada, semuanya satu tema warna "Village Modern" (`css/theme.css`). `portofolio.html` kini pengalihan ke `index.html` agar tautan lama tetap sampai. Tetap 100% offline via `file://`, tanpa CDN/modul ES.
+
+## Struktur file v9
+
+| File | Isi |
+|---|---|
+| `index.html` + `css/landing.css` + `js/landing.js` | Landing teks untuk HRD (proyek, keahlian, pengalaman, kontak) |
+| `game.html` | Game Desa Portofolio (fullscreen) |
+| `design.html` | Design Room 3D |
+| `fishing.html` / `td.html` | Mini game mancing & tower defense |
+| `portofolio.html` | Pengalihan ke `index.html` (tautan lama) |
+| `css/theme.css` | Palet & aksesoris bersama semua halaman |
+| `css/style.css` | Gaya game & mini game |
+| `js/data.js` | Isi portofolio versi game (edit di sini) |
+
+---
+
 Website portofolio berbentuk **game petualangan pixel 2D ala Stardew Valley** — fullscreen tanpa tepi halaman: layar penuh berisi desa, navbar kaca berisi koin & progres, popup tutorial, dan tombol pintas ke setiap bagian portofolio. Pengunjung berperan sebagai karakter utama (MC) yang datang ke **Desa Portofolio**, mengobrol dengan warga (NPC) yang masing-masing menampilkan bagian portofolio — tentang saya, proyek, keahlian, pengalaman, kontak — plus 2 mini game di halaman terpisah: **mancing** 🎣 dan **tower defense** 🏰.
 
 > **100% offline & tanpa library eksternal.** Semua sprite, tile, dan animasi digambar prosedural oleh kode JavaScript murni (Canvas 2D) — tidak ada CDN, tidak ada modul ES, jadi **langsung jalan dibuka sebagai file biasa** (`file://`) tanpa server, tanpa internet. (Versi 3D sebelumnya gagal di `file://` karena browser memblokir modul ES via CORS — versi ini menghilangkan masalah itu sepenuhnya.)
@@ -19,13 +36,13 @@ Website portofolio berbentuk **game petualangan pixel 2D ala Stardew Valley** �
 - **Popup tutorial** selalu tampil saat halaman dibuka/di-refresh (bisa dibuka lagi lewat tombol ❓) — lengkap dengan pilihan bahasa di bagian atasnya. Tidak ada lagi cerita pembuka: pengunjung langsung melihat isi portofolio.
 - **Sistem koin**: +15 🪙 setiap pertama kali mengobrol dengan warga; poin mancing dan bonus wave tower defense juga menjadi koin.
 - **Progres tersimpan** di localStorage (warga, koin, ikan, rekor) — dipakai bersama oleh semua halaman.
-- Halaman terpisah: `portofolio.html` (versi teks modern untuk rekruter), `fishing.html`, `td.html`.
+- Halaman terpisah: `game.html` (desa), `design.html` (3D), `fishing.html`, `td.html`; versi teks untuk rekruter adalah `index.html`.
 
 ## Cara Membuka (lokal)
 
 1. Ekstrak ZIP ini.
-2. Buka `index.html` — cukup **klik dua kali**, tidak perlu server, tidak perlu internet.
-3. Baca popup tutorial, lalu tekan **MULAI BERMAIN**.
+2. Buka `index.html` — cukup **klik dua kali**, tidak perlu server, tidak perlu internet. Itu portofolio teksnya.
+3. Untuk bermain, klik **🎮 Play the Village** (atau buka `game.html`), baca popup tutorial, lalu tekan **MULAI BERMAIN**.
 
 ## Cara Online (GitHub Pages) — gratis
 
